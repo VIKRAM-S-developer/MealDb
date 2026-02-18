@@ -1,0 +1,69 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #232526, #414345);
+  min-height: 100vh;
+}
+
+/* Page Wrapper */
+.page-wrapper {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* Search Card */
+.search-card {
+  max-width: 700px;
+  margin: auto;
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.title {
+  color: #ff7a00;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+/* Input */
+.form-control {
+  border-radius: 10px;
+}
+
+/* Button */
+.btn-primary {
+  background-color: #ff7a00;
+  border: none;
+  border-radius: 10px;
+}
+
+.btn-primary:hover {
+  background-color: #ff9500;
+}
+
+/* Cards */
+.meal-card {
+  cursor: pointer;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.35s ease;
+  border: none;
+  background: white;
+}
+
+.meal-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 25px 35px rgba(0,0,0,0.4);
+}
+
+.meal-img {
+  height: 220px;
+  object-fit: cover;
+}
+
+/* Meal Title */
+.card-body h5 {
+  font-weight: 600;
+}

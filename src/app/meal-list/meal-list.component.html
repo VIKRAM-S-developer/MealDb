@@ -1,0 +1,82 @@
+<div class="container mt-4">
+
+  <!-- Search Section -->
+  <div class="card shadow p-4 mb-4">
+
+    <h2 class="text-center mb-3">🍽 Meal Finder</h2>
+
+    <div class="row g-2">
+
+      <div class="col-md-3">
+        <select class="form-select" [(ngModel)]="searchType">
+          <option value="name">Search by Name</option>
+          <option value="letter">Search by First Letter</option>
+          <option value="ingredient">Search by Ingredient</option>
+          <option value="area">Search by Area</option>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="searchTerm"
+          placeholder="Enter search value..."
+        />
+      </div>
+
+      <div class="col-md-3">
+        <button class="btn btn-primary w-100" (click)="search()">
+          Search
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Spinner -->
+  <div *ngIf="loading" class="text-center my-4">
+    <div class="spinner-border text-primary"></div>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="errorMessage" class="alert alert-danger text-center">
+    {{ errorMessage }}
+  </div>
+
+  <!-- No Data -->
+  <div *ngIf="noData" class="alert alert-warning text-center">
+    No meals found 😢
+  </div>
+
+  <!-- Meal Cards -->
+  <div class="row">
+
+    <div
+      class="col-12 col-sm-6 col-lg-4 mb-4"
+      *ngFor="let meal of meals"
+    >
+      <div
+        class="card h-100 shadow-sm meal-card"
+        (click)="goToDetail(meal.idMeal)"
+        style="cursor: pointer;"
+      >
+
+        <img
+          [src]="meal.strMealThumb"
+          class="card-img-top"
+          alt="Meal image"
+        />
+
+        <div class="card-body text-center">
+          <h5 class="card-title">
+            {{ meal.strMeal }}
+          </h5>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
